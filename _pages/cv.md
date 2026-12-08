@@ -45,11 +45,11 @@ nav_order: 5
 
 - Research on consensus algorithm security for distributed systems
 
-**Researcher**, Intelligent Blockchain Engineering Lab, Korea University, Seoul, South Korea · Mar. 2021 – Aug. 2023
+**Researcher**, [Intelligent Blockchain Engineering Lab](https://ibel.korea.ac.kr/), Korea University, Seoul, South Korea · Mar. 2021 – Aug. 2023
 
 - Research on blockchain, digital currency, and distributed systems
 
-**Graduate Research Assistant**, Wireless Communications and AI Lab, Kookmin University, Seoul, South Korea · Mar. 2019 – Feb. 2021
+**Graduate Research Assistant**, [Wireless Communications and AI Lab](https://wireless.kookmin.ac.kr/), Kookmin University, Seoul, South Korea · Mar. 2019 – Feb. 2021
 
 - Research on cybersecurity, blockchain, and power systems, including power flow management with demand response and blockchain-based vehicle-to-grid energy transactions
 

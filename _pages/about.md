@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: Ph.D. Candidate in Computer Engineering · <a href='https://engineering.tamu.edu/electrical/'>Texas A&amp;M University</a>
 
@@ -29,12 +29,22 @@ I am a Ph.D. candidate in Computer Engineering at [Texas A&M University](https:/
 
 My research focuses on secure distributed optimization for power system operation and on machine learning for attack detection and recovery. More broadly, I work on cyber-physical power system security, applied cryptography, blockchain and distributed systems, and trustworthy machine learning. My doctoral research has been supported by two National Science Foundation (NSF) projects.
 
-Before joining Texas A&M, I was a full-time researcher at the Intelligent Blockchain Engineering Laboratory at [Korea University](https://www.korea.edu/), where I designed blockchain consensus protocols and privacy-preserving digital currency systems. I received my M.Sc. in Electronics Engineering from [Kookmin University](https://english.kookmin.ac.kr/), where I designed FPGA processors for elliptic curve cryptography, and my B.Sc. in Electrical and Electronic Engineering from [Khulna University of Engineering & Technology](https://www.kuet.ac.bd/).
+Before joining Texas A&M, I was a full-time researcher at the [Intelligent Blockchain Engineering Laboratory](https://ibel.korea.ac.kr/) at [Korea University](https://www.korea.edu/), where I designed blockchain consensus protocols and privacy-preserving digital currency systems. I received my M.Sc. in Electronics Engineering from [Kookmin University](https://english.kookmin.ac.kr/), where I worked in the [Wireless Communications and Artificial Intelligence Lab](https://wireless.kookmin.ac.kr/) and designed FPGA processors for elliptic curve cryptography, and my B.Sc. in Electrical and Electronic Engineering from [Khulna University of Engineering & Technology](https://www.kuet.ac.bd/).
 
-#### Research Focus
-
-**Secure Distributed Optimization for Power Systems.** Lightweight cryptographic protocols that keep distributed economic dispatch, optimal power flow, unit commitment, and electric vehicle charging correct and fair when some participants send manipulated messages.
-
-**Machine Learning for Grid Security.** Learning-based recovery of near-optimal decisions after attacks, physics-constrained generative models for false data injection attacks, and anomaly detection for power system data.
-
-**Blockchain, Cryptography, and Distributed Systems.** Consensus algorithms, auditable and privacy-preserving digital currency, verifiable federated learning, and hardware for elliptic curve cryptography.
+<div class="research-focus">
+<h2>Research Focus</h2>
+<div class="research-grid">
+<div class="research-card">
+<h3>Secure Distributed Optimization</h3>
+<p>Lightweight cryptographic protocols that keep distributed economic dispatch, optimal power flow, unit commitment, and EV charging correct and fair when participants send manipulated messages.</p>
+</div>
+<div class="research-card">
+<h3>Machine Learning for Grid Security</h3>
+<p>Learning-based recovery of near-optimal decisions after attacks, physics-constrained generative models for false data injection, and anomaly detection for power system data.</p>
+</div>
+<div class="research-card">
+<h3>Blockchain and Applied Cryptography</h3>
+<p>Consensus algorithms, auditable and privacy-preserving digital currency, verifiable federated learning, and hardware for elliptic curve cryptography.</p>
+</div>
+</div>
+</div>

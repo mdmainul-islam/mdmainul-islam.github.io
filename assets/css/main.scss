@@ -1,0 +1,140 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+@charset "utf-8";
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{ site.max_width | default:  "930px" }}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/* ------------------------------------------------------------------
+   Site customizations
+   ------------------------------------------------------------------ */
+
+// Address under the profile photo: use the site font instead of monospace
+.profile .more-info {
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--global-text-color);
+}
+
+// Capitalize the "news" and "selected publications" headings on the home page
+.post article h2 > a {
+  text-transform: capitalize;
+}
+
+// Research focus cards
+.research-focus {
+  clear: both;
+  padding-top: 0.5rem;
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.research-card {
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  padding: 1.2rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  h3 {
+    color: var(--global-theme-color);
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 0 0 0.6rem;
+  }
+
+  p {
+    font-size: 0.93rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+}
+
+@media (max-width: 760px) {
+  .research-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Publication years: left-aligned, bold, in the theme link color
+.publications h2.bibliography {
+  text-align: left;
+  color: var(--global-theme-color);
+  font-weight: 700;
+}
+
+// Social icons at the bottom of the home page in their brand colors
+.social .contact-icons a {
+  i::before {
+    transition: opacity 0.2s ease;
+  }
+
+  i.fa-envelope::before {
+    color: #ea4335;
+  }
+
+  i.ai-google-scholar::before {
+    color: #4285f4;
+  }
+
+  i.ai-orcid::before {
+    color: #a6ce39;
+  }
+
+  i.fa-github::before {
+    color: #181717;
+  }
+
+  i.fa-linkedin::before {
+    color: #0a66c2;
+  }
+
+  &:hover i::before {
+    opacity: 0.75;
+  }
+}
+
+html[data-theme="dark"] .social .contact-icons a i.fa-github::before {
+  color: #f0f6fc;
+}
