@@ -193,16 +193,18 @@ ninja.data = [{
       var spans = tpl ? tpl.content.querySelectorAll('span[data-key]') : [];
       Array.prototype.forEach.call(spans, function (el) {
         var key = el.getAttribute('data-key');
+        var rawTitle = el.getAttribute('data-title') || key;
         var venue = el.getAttribute('data-venue');
         var year = el.getAttribute('data-year');
         pubs.push({
           id: 'pub-' + key,
-          title: esc(el.getAttribute('data-title')),
+          title: esc(rawTitle),
           description: esc([venue, year].filter(Boolean).join(', ')),
           keywords: [venue, year].filter(Boolean).join(' '),
           section: 'Publications',
           handler: function () {
-            window.location.href = pubUrl + '#' + key;
+            // the Publications page filters its list by the text after '#'
+            window.location.href = pubUrl + '#' + encodeURIComponent(rawTitle.toLowerCase());
           },
         });
       });
