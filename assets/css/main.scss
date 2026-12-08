@@ -184,3 +184,17 @@ html[data-theme="dark"] .social .contact-icons a i.fa-github::before {
     }
   }
 }
+
+// When the list is filtered (search box or a link from Ctrl+K search), keep the
+// hidden papers counting so each paper keeps its own J/C/P number
+.numbered-publications .unloaded {
+  display: block !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+}
