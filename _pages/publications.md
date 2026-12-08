@@ -15,7 +15,8 @@ See also my [Google Scholar profile](https://scholar.google.com/citations?user=4
 
 {% include bib_search.liquid %}
 
-<div class="publications">
+{% capture pub_count %}{% bibliography_count %}{% endcapture %}
+<div class="publications numbered-publications" style="counter-reset: pub-number {{ pub_count | strip | plus: 1 }};">
 
 {% bibliography %}
 

@@ -138,3 +138,20 @@
 html[data-theme="dark"] .social .contact-icons a i.fa-github::before {
   color: #f0f6fc;
 }
+
+// Numbered publication list (publications page only): newest paper gets the
+// highest number, so adding a paper never renumbers the older ones
+.numbered-publications ol.bibliography > li {
+  counter-increment: pub-number -1;
+  position: relative;
+  padding-left: 3.2rem;
+
+  &::before {
+    content: "[" counter(pub-number) "]";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--global-theme-color);
+    font-weight: 500;
+  }
+}
