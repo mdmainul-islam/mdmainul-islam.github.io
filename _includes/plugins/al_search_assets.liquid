@@ -1,0 +1,54 @@
+{% comment %}
+  Local copy of al-folio's search include. Additions to the Ctrl+K search:
+  news results open the News page, and publications are searchable
+  (each result jumps to that paper on the Publications page).
+{% endcomment %}
+{% al_search_assets %}
+{% if site.search_enabled %}
+  <template id="pub-search-index">
+    {% bibliography --group_by none --template bib_search_entry %}
+  </template>
+  <script>
+    (function () {
+      var ninja = document.querySelector('ninja-keys');
+      if (!ninja || !Array.isArray(ninja.data)) return;
+      var newsUrl = '{{ "/news/" | relative_url }}';
+      var pubUrl = '{{ "/publications/" | relative_url }}';
+      var esc = function (s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      };
+      var data = ninja.data.map(function (item) {
+        if (item.section === 'News' && !item.handler) {
+          item.handler = function () {
+            window.location.href = newsUrl;
+          };
+        }
+        return item;
+      });
+      var pubs = [];
+      var tpl = document.getElementById('pub-search-index');
+      var spans = tpl ? tpl.content.querySelectorAll('span[data-key]') : [];
+      Array.prototype.forEach.call(spans, function (el) {
+        var key = el.getAttribute('data-key');
+        var venue = el.getAttribute('data-venue');
+        var year = el.getAttribute('data-year');
+        pubs.push({
+          id: 'pub-' + key,
+          title: esc(el.getAttribute('data-title')),
+          description: esc([venue, year].filter(Boolean).join(', ')),
+          keywords: [venue, year].filter(Boolean).join(' '),
+          section: 'Publications',
+          handler: function () {
+            window.location.href = pubUrl + '#' + key;
+          },
+        });
+      });
+      var at = data.findIndex(function (item) {
+        return item.section === 'Socials' || item.section === 'Theme';
+      });
+      if (at < 0) at = data.length;
+      data.splice.apply(data, [at, 0].concat(pubs));
+      ninja.data = data;
+    })();
+  </script>
+{% endif %}
