@@ -139,19 +139,48 @@ html[data-theme="dark"] .social .contact-icons a i.fa-github::before {
   color: #f0f6fc;
 }
 
-// Numbered publication list (publications page only): newest paper gets the
-// highest number, so adding a paper never renumbers the older ones
-.numbered-publications ol.bibliography > li {
-  counter-increment: pub-number -1;
-  position: relative;
-  padding-left: 3.2rem;
+// Numbered publication list (publications page only): journals J, conference
+// papers C, preprints P. Newest paper gets the highest number, so adding a paper
+// never renumbers the older ones. The type classes come from _layouts/bib.liquid.
+.numbered-publications {
+  ol.bibliography > li {
+    position: relative;
+    padding-left: 3.6rem;
+  }
 
-  &::before {
-    content: "[" counter(pub-number) "]";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--global-theme-color);
-    font-weight: 500;
+  .pub-journal,
+  .pub-conference,
+  .pub-preprint {
+    &::before {
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--global-theme-color);
+      font-weight: 500;
+    }
+  }
+
+  .pub-journal {
+    counter-increment: pub-j -1;
+
+    &::before {
+      content: "[J" counter(pub-j) "]";
+    }
+  }
+
+  .pub-conference {
+    counter-increment: pub-c -1;
+
+    &::before {
+      content: "[C" counter(pub-c) "]";
+    }
+  }
+
+  .pub-preprint {
+    counter-increment: pub-p -1;
+
+    &::before {
+      content: "[P" counter(pub-p) "]";
+    }
   }
 }
