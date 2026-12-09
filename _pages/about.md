@@ -25,7 +25,7 @@ latest_posts:
   enabled: false
 ---
 
-My research is driven by one question: how can we keep critical infrastructure secure, resilient, and trustworthy as it becomes more connected? I am a Ph.D. candidate in Computer Engineering at [Texas A&M University](https://www.tamu.edu/), advised by [Prof. Erchin Serpedin](https://engineering.tamu.edu/electrical/profiles/eserpedin.html) and co-advised by [Prof. Katherine Davis](https://katedavis.engr.tamu.edu), working where power systems, cybersecurity, and machine learning meet.
+I am a Ph.D. candidate in Computer Engineering at [Texas A&M University](https://www.tamu.edu/), advised by [Prof. Erchin Serpedin](https://engineering.tamu.edu/electrical/profiles/eserpedin.html) and co-advised by [Prof. Katherine Davis](https://katedavis.engr.tamu.edu/), working where power systems, cybersecurity, and machine learning meet. My research is driven by one question: how can we keep critical infrastructure secure, resilient, and trustworthy as it becomes more connected?
 
 I develop secure distributed optimization methods for power system operation and machine learning techniques that detect attacks and help the grid recover from them. More broadly, I work on cyber-physical power system security, applied cryptography, blockchain and distributed systems, and trustworthy machine learning. My doctoral research has been supported by two National Science Foundation (NSF) projects.
 
